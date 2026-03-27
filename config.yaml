@@ -1,0 +1,48 @@
+# Data Drift Detection Engine — Configuration
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+database:
+  path: "drift_metrics.db"
+
+windows:
+  reference_size: 1000
+  current_size: 500
+  slide_step: 100
+
+thresholds:
+  psi: 0.2
+  kl_divergence: 0.1
+  ks_statistic: 0.05
+  chi_square_p_value: 0.05
+  wasserstein: 0.1
+  jensen_shannon: 0.1
+
+detectors:
+  adwin:
+    delta: 0.002
+  page_hinkley:
+    delta: 0.005
+    threshold: 50.0
+  cusum:
+    delta: 0.005
+    threshold: 5.0
+
+alerting:
+  enabled: true
+  cooldown_seconds: 300
+  webhooks: []
+  # - url: "https://hooks.slack.com/services/..."
+  #   method: POST
+
+retrain:
+  enabled: true
+  drift_count_threshold: 3
+  window_seconds: 600
+
+report:
+  output_dir: "reports"
+  auto_generate: true
+  interval_seconds: 3600
